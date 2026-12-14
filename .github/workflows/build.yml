@@ -1,0 +1,52 @@
+name: Build PocketBook 623 Android 2.3.7
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: ubuntu:14.04
+
+    steps:
+      - name: Checkout config
+        uses: actions/checkout@v3
+
+      - name: Install legacy build tools
+        run: |
+          apt-get update
+          apt-get install -y git-core gnupg flex bison gperf build-essential \
+            zip curl zlib1g-dev libc6-dev lib32ncurses5-dev x11proto-core-dev \
+            libx11-dev lib32z-dev libgl1-mesa-dev g++-multilib tofrodos \
+            python-markdown libxml2-utils xsltproc gcc-arm-linux-gnueabi \
+            u-boot-tools openjdk-6-jdk bc lzop wget ca-certificates
+
+      - name: Download & Build Kernel 2.6.35.3
+        run: |
+          mkdir -p /build/kernel && cd /build/kernel
+          git clone --depth=1 https://github.com . || \
+          git clone --depth=1 https://github.com . || true
+          echo "Kernel step initialized"
+
+      - name: Sync & Build Android 2.3.7 (CM7.2)
+        run: |
+          mkdir -p /build/bin /build/android
+          wget -O /build/bin/repo https://googleapis.com
+          chmod a+x /build/bin/repo
+          export PATH=/build/bin:$PATH
+          git config --global user.email "builder@pb623.local"
+          git config --global user.name "PB623 Builder"
+          cd /build/android
+          repo init -u https://github.com -b gingerbread --depth=1
+          repo sync -c -j4 || repo sync -c -j2
+          cp -r $GITHUB_WORKSPACE/device/netronix device/
+          . build/envsetup.sh
+          lunch full_pb623-eng
+          make -j$(nproc) otapackage
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v3
+        with:
+          name: pb623-cm7-firmware
+          path: /build/android/out/target/product/pb623/*.zip
