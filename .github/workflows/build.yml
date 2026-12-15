@@ -51,6 +51,7 @@ jobs:
               repo sync -c -j4 || repo sync -c -j2
               cp -r /work/device/netronix device/
               cp /work/out_artifacts/uImage device/netronix/pb623/kernel
+              echo "PRODUCT_MAKEFILES :=" > vendor/cyanogen/products/AndroidProducts.mk
               . build/envsetup.sh
               lunch full_pb623-eng
               make -j$(nproc) otapackage
