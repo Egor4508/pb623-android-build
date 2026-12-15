@@ -10,7 +10,7 @@ jobs:
       image: ubuntu:14.04
 
     steps:
-      - name: Checkout config
+      - name: Checkout repository
         uses: actions/checkout@v3
 
       - name: Install legacy build tools
@@ -20,19 +20,19 @@ jobs:
             zip curl zlib1g-dev libc6-dev lib32ncurses5-dev x11proto-core-dev \
             libx11-dev lib32z-dev libgl1-mesa-dev g++-multilib tofrodos \
             python-markdown libxml2-utils xsltproc gcc-arm-linux-gnueabi \
-            u-boot-tools openjdk-6-jdk bc lzop wget ca-certificates
+            u-boot-tools openjdk-6-jdk bc lzop wget ca-certificates python
 
-      - name: Download & Build Kernel 2.6.35.3
+      - name: Build Linux Kernel 2.6.35.3 (uImage)
         run: |
-          mkdir -p /build/kernel && cd /build/kernel
-          git clone --depth=1 https://github.com . || \
-          git clone --depth=1 https://github.com . || true
-          echo "Kernel step initialized"
+          cd kernel
+          make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- imx5_defconfig
+          make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- uImage -j$(nproc)
+          ls -lh arch/arm/boot/uImage
 
       - name: Sync & Build Android 2.3.7 (CM7.2)
         run: |
           mkdir -p /build/bin /build/android
-          wget -O /build/bin/repo https://googleapis.com
+          curl -L https://googleapis.com > /build/bin/repo
           chmod a+x /build/bin/repo
           export PATH=/build/bin:$PATH
           git config --global user.email "builder@pb623.local"
@@ -41,6 +41,7 @@ jobs:
           repo init -u https://github.com -b gingerbread --depth=1
           repo sync -c -j4 || repo sync -c -j2
           cp -r $GITHUB_WORKSPACE/device/netronix device/
+          cp $GITHUB_WORKSPACE/kernel/arch/arm/boot/uImage device/netronix/pb623/kernel
           . build/envsetup.sh
           lunch full_pb623-eng
           make -j$(nproc) otapackage
@@ -49,4 +50,6 @@ jobs:
         uses: actions/upload-artifact@v3
         with:
           name: pb623-cm7-firmware
-          path: /build/android/out/target/product/pb623/*.zip
+          path: |
+            kernel/arch/arm/boot/uImage
+            /build/android/out/target/product/pb623/*.zip

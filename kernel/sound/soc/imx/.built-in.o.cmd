@@ -1,0 +1,1 @@
+cmd_sound/soc/imx/built-in.o :=  arm-linux-gnueabi-ld -EL   -r -o sound/soc/imx/built-in.o sound/soc/imx/snd-soc-imx.o sound/soc/imx/snd-soc-imx-ssi.o sound/soc/imx/snd-soc-imx-esai.o sound/soc/imx/snd-soc-imx-3stack-sgtl5000.o sound/soc/imx/snd-soc-imx-3stack-cs42888.o 

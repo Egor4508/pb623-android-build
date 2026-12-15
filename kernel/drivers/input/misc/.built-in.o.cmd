@@ -1,0 +1,1 @@
+cmd_drivers/input/misc/built-in.o :=  arm-linux-gnueabi-ld -EL   -r -o drivers/input/misc/built-in.o drivers/input/misc/uinput.o drivers/input/misc/da9052_onkey.o drivers/input/misc/isl29023.o drivers/input/misc/usb_plug.o 

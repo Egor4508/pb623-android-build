@@ -1,0 +1,1 @@
+cmd_drivers/mxc/built-in.o :=  arm-linux-gnueabi-ld -EL   -r -o drivers/mxc/built-in.o drivers/mxc/ipu3/built-in.o drivers/mxc/pmic/built-in.o drivers/mxc/security/built-in.o drivers/mxc/vpu/built-in.o drivers/mxc/asrc/built-in.o drivers/mxc/amd-gpu/built-in.o 

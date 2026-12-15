@@ -1,0 +1,1 @@
+cmd_drivers/input/touchscreen/built-in.o :=  arm-linux-gnueabi-ld -EL   -r -o drivers/input/touchscreen/built-in.o drivers/input/touchscreen/mxc_ts.o drivers/input/touchscreen/p1003_v33-ts.o drivers/input/touchscreen/da9052_tsi.o drivers/input/touchscreen/da9052_tsi_filter.o drivers/input/touchscreen/da9052_tsi_calibrate.o drivers/input/touchscreen/max11801_ts.o 
