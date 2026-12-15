@@ -11,7 +11,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Install legacy build tools
         run: |
@@ -47,7 +47,7 @@ jobs:
           make -j$(nproc) otapackage
 
       - name: Upload Build Artifacts
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: pb623-cm7-firmware
           path: |
