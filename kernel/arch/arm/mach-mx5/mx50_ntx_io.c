@@ -1487,7 +1487,3 @@ module_exit(exitDriver);
 void ntx_charger_online_event_callback(void) {}
 void set_pmic_dc_charger_state(int state) {}
 
-
-void ntx_charger_online_event_callback(void) {}
-void set_pmic_dc_charger_state(int state) {}
-

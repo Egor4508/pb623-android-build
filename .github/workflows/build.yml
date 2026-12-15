@@ -29,7 +29,7 @@ jobs:
 
               echo "=== 1. Building Linux Kernel 2.6.35.3 ==="
               cd /work/kernel
-              make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- imx5_defconfig
+              yes "" | make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- oldconfig
               make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- uImage -j$(nproc)
               cp arch/arm/boot/uImage /work/out_artifacts/uImage
 
