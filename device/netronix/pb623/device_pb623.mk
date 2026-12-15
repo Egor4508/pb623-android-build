@@ -29,3 +29,9 @@ PRODUCT_DEVICE := pb623
 PRODUCT_BRAND := PocketBook
 PRODUCT_MODEL := PocketBook 623
 PRODUCT_MANUFACTURER := Netronix
+
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.secure=0 \
+    ro.allow.mock.location=1 \
+    ro.debuggable=1 \
+    persist.service.adb.enable=1

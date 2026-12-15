@@ -52,6 +52,9 @@ jobs:
               cp -r /work/device/netronix device/
               cp /work/out_artifacts/uImage device/netronix/pb623/kernel
               echo "PRODUCT_MAKEFILES :=" > vendor/cyanogen/products/AndroidProducts.mk
+              perl -i -pe 's/given\s*\(([^)]+)\)/for ($1)/g; s/when\s*\(([^)]+)\)/if ($_ eq $1)/g; s/default\s*\{/else {/g' external/webkit/WebCore/dom/make_names.pl
+              export PERL_HASH_SEED=0
+              export PERL_PERTURB_KEYS=0
               . build/envsetup.sh
               lunch full_pb623-eng
               make -j$(nproc) systemimage ramdisk userdataimage
