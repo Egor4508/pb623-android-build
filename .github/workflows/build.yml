@@ -47,6 +47,7 @@ jobs:
               M1="https://github.com"
               M2="/CyanogenMod/android.git"
               repo init -u "${M1}${M2}" -b gingerbread --depth=1
+              sed -i "/android_hardware_ti_wpan/d" .repo/manifest.xml
               repo sync -c -j4 || repo sync -c -j2
               cp -r /work/device/netronix device/
               cp /work/out_artifacts/uImage device/netronix/pb623/kernel
