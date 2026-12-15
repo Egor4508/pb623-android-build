@@ -61,6 +61,8 @@ jobs:
               make -j$(nproc) systemimage ramdisk userdataimage
               cp out/target/product/pb623/*.img /work/out_artifacts/
             '
+    - name: Fix permissions for artifacts
+      run: sudo chmod -R 755 out_artifacts/
 
       - name: Upload Build Artifacts
         uses: actions/upload-artifact@v4
