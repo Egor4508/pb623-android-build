@@ -453,7 +453,7 @@ cpu_arm922_name:
 
 	.align
 
-	.section ".proc.info.init", @alloc, @execinstr
+	.section ".proc.info.init", #alloc, #execinstr
 
 	.type	__arm922_proc_info,#object
 __arm922_proc_info:

@@ -228,7 +228,7 @@ cpu_sa110_name:
 
 	.align
 
-	.section ".proc.info.init", @alloc, @execinstr
+	.section ".proc.info.init", #alloc, #execinstr
 
 	.type	__sa110_proc_info,#object
 __sa110_proc_info:

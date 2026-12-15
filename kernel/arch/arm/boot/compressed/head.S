@@ -130,7 +130,7 @@ wait:		mrc	p14, 0, pc, c0, c1, 0
 #endif
 		.endm
 
-		.section ".start", @alloc, @execinstr
+		.section ".start", #alloc, #execinstr
 /*
  * sort out different calling conventions
  */

@@ -376,7 +376,7 @@ cpu_arm940_name:
 
 	.align
 
-	.section ".proc.info.init", @alloc, @execinstr
+	.section ".proc.info.init", #alloc, #execinstr
 
 	.type	__arm940_proc_info,#object
 __arm940_proc_info:

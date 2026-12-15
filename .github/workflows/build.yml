@@ -30,7 +30,7 @@ jobs:
               echo "=== 1. Building Linux Kernel 2.6.35.3 ==="
               cd /work/kernel
               yes "" | make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- oldconfig
-              make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- uImage -j$(nproc)
+              make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- uImage -j$(nproc) || make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- uImage -j1
               cp arch/arm/boot/uImage /work/out_artifacts/uImage
 
               echo "=== 2. Syncing & Building Android 2.3.7 (CM7.2) ==="
