@@ -17,7 +17,7 @@ jobs:
           docker run --rm \
             -v "$GITHUB_WORKSPACE:/work" \
             -w /work \
-            ubuntu:14.04 bash -c '
+            ubuntu:12.04 bash -c '
               set -e
               export DEBIAN_FRONTEND=noninteractive
               apt-get update
@@ -52,7 +52,6 @@ jobs:
               cp -r /work/device/netronix device/
               cp /work/out_artifacts/uImage device/netronix/pb623/kernel
               echo "PRODUCT_MAKEFILES :=" > vendor/cyanogen/products/AndroidProducts.mk
-              perl /work/device/netronix/pb623/patch_webkit.pl
               export PERL_HASH_SEED=0
               export PERL_PERTURB_KEYS=0
               . build/envsetup.sh
