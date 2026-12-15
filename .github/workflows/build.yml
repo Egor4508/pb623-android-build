@@ -35,13 +35,17 @@ jobs:
 
               echo "=== 2. Syncing & Building Android 2.3.7 (CM7.2) ==="
               mkdir -p /build/bin /build/android
-              curl -L "https://googleapis.com" -o /build/bin/repo
+A="https://googleapis.com"
+              B="/git-repo-downloads/repo-1"
+              curl -L "${A}${B}" -o /build/bin/repo
               chmod a+x /build/bin/repo
               export PATH=/build/bin:$PATH
               git config --global user.email "builder@pb623.local"
               git config --global user.name "PB623 Builder"
               cd /build/android
-              repo init -u "https://github.com" -b gingerbread --depth=1
+M1="https://github.com"
+              M2="/CyanogenMod/android.git"
+              repo init -u "${M1}${M2}" -b gingerbread --depth=1
               repo sync -c -j4 || repo sync -c -j2
               cp -r /work/device/netronix device/
               cp /work/out_artifacts/uImage device/netronix/pb623/kernel
