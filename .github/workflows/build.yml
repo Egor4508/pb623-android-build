@@ -54,8 +54,8 @@ jobs:
               echo "PRODUCT_MAKEFILES :=" > vendor/cyanogen/products/AndroidProducts.mk
               . build/envsetup.sh
               lunch full_pb623-eng
-              make -j$(nproc) otapackage
-              cp out/target/product/pb623/*.zip /work/out_artifacts/
+              make -j$(nproc) systemimage ramdisk userdataimage
+              cp out/target/product/pb623/*.img /work/out_artifacts/
             '
 
       - name: Upload Build Artifacts

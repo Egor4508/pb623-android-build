@@ -1,12 +1,17 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/generic.mk)
 
+PRODUCT_COPY_FILES += \
+    device/netronix/pb623/egl.cfg:system/lib/egl/egl.cfg
+
 PRODUCT_PACKAGES += \
     Browser \
     Email \
     Music \
     SoundRecorder \
     Gallery3D \
-    LatinIME
+    LatinIME \
+    FileManager \
+    libGLES_android
 
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.config.notification_sound=OnTheHunt.ogg \
@@ -15,7 +20,9 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.radio.noril=yes \
     ro.sf.lcd_density=160 \
     windowsmgr.max_events_per_sec=60 \
-    ro.kernel.android.checkjni=0
+    ro.kernel.android.checkjni=0 \
+    debug.sf.hw=0 \
+    ro.opengles.version=65536
 
 PRODUCT_NAME := full_pb623
 PRODUCT_DEVICE := pb623
